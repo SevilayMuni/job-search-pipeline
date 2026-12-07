@@ -1,4 +1,4 @@
-<p align="center"><img src="plugins/job-search-pipeline/.claude-plugin/mohamed-nohassi-2iUrK025cec-unsplash.png" width="146" alt=""></p>
+<p align="center"><img src="plugins/job-search-pipeline/.claude-plugin/mohamed-nohassi-2iUrK025cec-unsplash.png" width="346"  length = "256" alt=""></p>
 
 <h1 align="center">Job Search Pipeline</h1>
 
