@@ -1,0 +1,15 @@
+{
+  "name": "sevilaymuni-job-search",
+  "description": "A governed, human-in-the-loop job-search pipeline for Claude.",
+  "owner": {
+    "name": "Sevilay Munire Girgin",
+    "url": "https://github.com/SevilayMuni"
+  },
+  "plugins": [
+    {
+      "name": "job-search-pipeline",
+      "source": "./plugins/job-search-pipeline",
+      "description": "Find postings, score fit, tailor fact-checked CVs, apply only with your approval. Every stage logs itself; scripts enforce the rules that matter."
+    }
+  ]
+}

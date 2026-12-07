@@ -1,0 +1,26 @@
+{
+  "_comment": "Example rules for the fictional persona Alex Example.",
+  "candidate_name": "Alex Example",
+  "max_pages": 2,
+  "summary_max_words": 75,
+  "bullet_warn_words": 34,
+  "headline_one_line": true,
+  "headline_seniority_words": ["Senior", "Sr", "Lead", "Principal", "Staff", "Head"],
+  "headline_title_terms_from_profile": true,
+  "generic_title_terms": ["IT", "HR", "BI", "KPI", "CRM", "AI", "ML", "EU", "US", "UK"],
+  "banned_phrases": ["passionate", "thrilled", "leverage my", "dynamic environment", "results-driven", "team player", "synergy", "cutting-edge", "proven track record"],
+  "tools_not_held": ["Power BI", "Looker", "Snowflake", "dbt", "Databricks", "SAS", "SPSS", "Airflow", "AWS", "Azure"],
+  "level_words": ["advanced", "expert", "proficient", "proficiency", "fluent", "strong command", "mastery"],
+  "level_words_allowed_in": [],
+  "fixed_titles": [{"org_contains": "Northwind", "title": "Data Analyst"}],
+  "required_entries": [],
+  "pinned_last_bullet": [{"org_contains": "Example University", "must_contain": "doi.org/10.0000/example.2021"}],
+  "projects": {"min": 2, "max": 3, "extra_needs_reason": true, "min_bullets": 2, "require_number": true},
+  "conditional_terms": [
+    {"label": "Retail store counts", "pattern": "14 stores", "allowed_when_posting_matches": "retail|store", "scope": "body"}
+  ],
+  "must_accompany": [],
+  "keywords_backed_by_text": true,
+  "numbers_from_profile": true,
+  "skills_inventory_heading": "Skills Inventory"
+}

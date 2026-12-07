@@ -1,0 +1,71 @@
+{
+  "_comment": "Your search, eligibility and scoring rules. The setup skill fills this in with you. Keys starting with _ are notes.",
+  "hq_subtitle": "",
+  "last_run": null,
+  "last_run_summary": "",
+  "playbook_version": 1,
+  "timezone": "UTC",
+  "home_location": "",
+  "_home_location_help": "Where the user lives now (city, country). A job needs relocation when it is not there and not remote.",
+  "target_roles": [],
+  "_target_roles_help": "Job families, e.g. \"Data Analyst\", \"Business Analyst\". Stage 2 judges what a job does, not its exact title.",
+  "locations": [],
+  "_locations_help": "One object per market: {\"name\": \"Ireland\", \"search_value\": \"Ireland\", \"needs_sponsorship\": true, \"work_modes\": [\"remote\", \"hybrid\", \"onsite\"], \"notes\": \"employer must sponsor a permit\"}. work_modes = the work modes the user accepts there.",
+  "remote_rule": "A remote role passes when its location list names one of your locations or a region that contains them, unless it requires residence or work authorization you do not hold.",
+  "languages_spoken": [
+    "English"
+  ],
+  "language_rule": "Not eligible when the posting names any other language in any way (required, preferred or 'a plus').",
+  "work_authorization": "",
+  "_work_authorization_help": "Plain words, e.g. \"Citizen of X; needs visa sponsorship everywhere else\". Used for eligibility only, never written on a CV.",
+  "search": {
+    "source": "the job-board connector you use (for example HiringCafe)",
+    "lookback_days": 4,
+    "max_age_days": 7,
+    "results_per_call": 25,
+    "seniority_levels": [],
+    "_seniority_levels_help": "Levels the user wants, in plain words, e.g. [\"entry\", \"mid\"]. Searches pass them as the job board's own filter values; scoring marks a job not eligible when it is clearly at another level.",
+    "employment_types": [],
+    "_employment_types_help": "e.g. [\"full-time\", \"contract\"]. Same use as seniority_levels.",
+    "extra_industries": [],
+    "_extra_industries_help": "Optional industries for extra searches (they add coverage; they never narrow the search), e.g. [\"Pharmaceuticals\", \"Climate Tech\"].",
+    "fixed_filters": {},
+    "groups": [],
+    "_groups_help": "Searches in run order. Each group: {\"id\": \"IE\", \"location\": \"Ireland\", \"searches\": [{\"label\": \"Ireland data analyst\", \"filters\": {\"keyword\": \"data analyst\", \"location\": \"Ireland\"}}]}. A search without a keyword may add \"split\": [\"seniority\", \"workplace\"] to be split when it shows fewer results than it reports. Prune searches that never find anything: the run logs show which."
+  },
+  "scoring": {
+    "rubric": {
+      "must_have": 45,
+      "experience": 25,
+      "skills": 30
+    },
+    "threshold": 70,
+    "relocation_threshold": null,
+    "_relocation_threshold_help": "Optional stricter bar for jobs that need relocation (not in home_location and not remote), e.g. 80. null = the normal threshold.",
+    "years_rule": {
+      "enabled": true,
+      "max_years_asked": 4,
+      "min_must_have_plus_skills": 60
+    },
+    "short_posting_rule": true
+  },
+  "cv": {
+    "cap_per_run": 10,
+    "hr_review": true,
+    "file_prefix": ""
+  },
+  "runs": {
+    "lock_hours": 3,
+    "inbox_alert": 60,
+    "max_days_without_find": 4
+  },
+  "dedupe": {
+    "extra_region_words": []
+  },
+  "schedule": {
+    "find": "",
+    "score": "",
+    "watchdog": "",
+    "_help": "Written by setup when it creates the scheduled tasks, for reference."
+  }
+}

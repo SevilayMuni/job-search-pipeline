@@ -1,0 +1,7 @@
+{
+  "_comment": "Every status and method the pipeline may write. hq_tools.py vocab refuses any other value before a write, and the HQ page shows it as Unknown. Add a value here first if you really need a new one.",
+  "job_status": ["cv_pending", "ready", "below_threshold", "not_eligible", "needs_manual_check", "duplicate", "applied", "skipped"],
+  "application_status": ["in_progress", "interview", "offer", "rejected", "withdrawn"],
+  "cv_status": ["ready", "used", "superseded", "stale", "unused"],
+  "method": ["quick_form", "check_at_apply", "account_portal", "email", "other"]
+}

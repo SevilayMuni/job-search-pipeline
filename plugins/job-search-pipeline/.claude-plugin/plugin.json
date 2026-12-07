@@ -1,0 +1,22 @@
+{
+  "name": "job-search-pipeline",
+  "version": "2.2.1",
+  "description": "A governed, human-in-the-loop job-search pipeline: each user gets their own Job Search HQ, scheduled runs that find postings, score fit and tailor fact-checked CVs, and applications that are submitted only with their approval.",
+  "author": {
+    "name": "Sevilay Munire Girgin",
+    "url": "https://github.com/SevilayMuni"
+  },
+  "homepage": "https://github.com/SevilayMuni/job-search-pipeline",
+  "repository": "https://github.com/SevilayMuni/job-search-pipeline",
+  "license": "MIT",
+  "keywords": [
+    "job-search",
+    "cv",
+    "resume",
+    "automation",
+    "pipeline",
+    "governance",
+    "human-in-the-loop",
+    "ats"
+  ]
+}

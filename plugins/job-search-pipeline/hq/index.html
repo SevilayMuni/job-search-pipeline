@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job Search HQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&display=swap">
+<style>
+/* VOICE work: a calm control room for one person's job search
+   IDEA an architect's project board: ruled sheets, big numerals, one safety-yellow mark for what needs action
+   PICTURE the ready-to-apply queue itself, grouped by how each job is applied to
+   COLOUR white / black, concrete #d8d8d4 planes, safety yellow #ffe600 for actions; night #1a1a19
+   TYPE Hanken Grotesk 800 for numerals and titles, 400–600 for text
+   LAYOUT title and figures across the top, tabs, one working view at a time; one column on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#ededea);--muted:light-dark(#5b5b57,#a3a39d);--plane:light-dark(#d8d8d4,#2c2c2a);--line:light-dark(#c9c9c4,#3a3a37);--soft:light-dark(#f1f1ee,#232322);--act:#ffe600;--act-ink:#111111;--warn:light-dark(#b3261e,#ff8a80);--good:light-dark(#1d6b45,#7fd6a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding:28px max(16px,4vw) 64px;display:flex;flex-direction:column;gap:20px}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end;border-top:6px solid var(--ink);padding-top:14px}
+h1{font-weight:800;font-size:clamp(32px,5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0}
+h2{font-weight:600;font-size:19px;margin:0}
+.sub{color:var(--muted);margin:4px 0 0;max-width:62ch}
+.figs{display:grid;grid-template-columns:repeat(4,auto);gap:4px 28px;text-align:right}
+.figs b{display:block;font-weight:800;font-size:clamp(28px,4vw,40px);line-height:1;font-variant-numeric:tabular-nums}
+.figs span{font-size:13px;color:var(--muted)}
+.figs .hot b{background:var(--act);color:var(--act-ink);padding:0 6px}
+.note{color:var(--muted);font-size:14px;margin:0}
+.msg{color:var(--warn);font-size:14px;min-height:1.3em;margin:0}
+nav{display:flex;gap:2px;overflow-x:auto;border-bottom:2px solid var(--ink)}
+nav button{font:inherit;font-weight:600;background:none;border:0;padding:10px 14px;color:var(--muted);cursor:pointer;white-space:nowrap;min-height:44px}
+nav button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+section{display:flex;flex-direction:column;gap:18px}
+.group h2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.group h2 small{font-weight:400;font-size:14px;color:var(--muted)}
+ul.list{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.item>select,.item>.chip{align-self:start}
+.score{font-weight:800;font-size:22px;text-align:center;padding:8px 0;background:var(--plane);font-variant-numeric:tabular-nums}
+.score.hi{background:var(--ink);color:var(--bg)}
+.meta{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:13px;background:var(--soft);border:1px solid var(--line);padding:1px 8px}
+.chip.warn{color:var(--warn);border-color:var(--warn)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.btn{font:inherit;font-size:15px;font-weight:600;min-height:40px;padding:6px 14px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.primary{background:var(--act);color:var(--act-ink);border-color:var(--act)}
+.btn.ghost{border-color:transparent;color:var(--muted)}
+.btn.warn{border-color:var(--warn);color:var(--warn)}
+.btn:disabled{opacity:.5;cursor:default}
+.empty{border:1px dashed var(--line);padding:24px;text-align:center;color:var(--muted)}
+.card{background:var(--soft);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted);flex:1 1 200px}
+label.tight{flex:0 0 auto}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:8px 10px;width:100%}
+textarea{min-height:160px;font-size:15px;line-height:1.5}
+textarea.tall{min-height:420px;font-family:ui-monospace,Menlo,monospace;font-size:14px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--muted);padding:6px 8px;border-bottom:2px solid var(--ink)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.filters button{font:inherit;font-size:14px;min-height:36px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:2px 12px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select.st{width:auto;font-size:14px;font-weight:600;padding:4px 8px}
+.panel{border-left:4px solid var(--plane);padding:4px 0 4px 14px;display:flex;flex-direction:column;gap:8px}
+.posting{max-height:420px;overflow:auto;font-size:15px;overflow-wrap:anywhere}
+.posting p{margin:0 0 8px}.posting h3,.posting h4{margin:10px 0 4px}
+.log li{display:grid;grid-template-columns:92px 110px minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.log .k-error,.log .k-deviation{color:var(--warn);font-weight:600}.log .k-unclear{font-weight:600}
+.ok{color:var(--good)}
+@media(max-width:700px){header{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,auto);text-align:left;justify-content:start}}
+@media(max-width:600px){.log li{grid-template-columns:minmax(0,1fr)}.item{grid-template-columns:52px minmax(0,1fr)}}
+</style></head><body>
+<div class="wrap">
+  <header>
+    <div><h1>Job Search HQ</h1><p class="sub" id="subtitle">Your job search pipeline: what was found, what fits, and what is ready to apply.</p></div>
+    <div class="figs">
+      <div class="hot"><b id="fReady">0</b><span>ready to apply</span></div>
+      <div><b id="fPending">0</b><span>CVs in progress</span></div>
+      <div><b id="fOpen">0</b><span>applications open</span></div>
+      <div><b id="fWeek">0</b><span>applied, 7 days</span></div>
+    </div>
+  </header>
+  <p class="note" id="lastRun">No run recorded yet.</p>
+  <div class="card" id="installCard" hidden>
+    <h2>Pipeline files</h2>
+    <p class="note" id="installText"></p>
+    <div class="row"><button class="btn primary" type="button" id="installBtn">Install pipeline files</button></div>
+  </div>
+  <nav role="tablist" aria-label="HQ views">
+    <button role="tab" data-v="ready" aria-selected="true">Ready to apply</button>
+    <button role="tab" data-v="jobs" aria-selected="false">All jobs</button>
+    <button role="tab" data-v="add" aria-selected="false">Add a job</button>
+    <button role="tab" data-v="applied" aria-selected="false">Applied</button>
+    <button role="tab" data-v="pool" aria-selected="false">CV pool</button>
+    <button role="tab" data-v="runs" aria-selected="false">Runs</button>
+    <button role="tab" data-v="profile" aria-selected="false">Profile &amp; settings</button>
+  </nav>
+  <p class="msg" id="msg" role="status"></p>
+
+  <section id="v-ready"><div class="empty">Loading…</div></section>
+
+  <section id="v-jobs" hidden>
+    <div class="filters" id="jobFilters" role="group" aria-label="Filter jobs by status"></div>
+    <div class="scroll"><table><thead><tr><th>Score</th><th>Role</th><th>Location</th><th>Apply route</th><th>Status</th><th>Found</th></tr></thead><tbody id="jobRows"></tbody></table></div>
+  </section>
+
+  <section id="v-add" hidden>
+    <form class="card" id="addForm" autocomplete="off">
+      <h2>Add a job you found</h2>
+      <p class="note">The next scoring run reads it, scores it and builds a CV if it fits. For LinkedIn jobs, paste the text: the pipeline never opens LinkedIn.</p>
+      <div class="row">
+        <label for="aTitle">Job title<input id="aTitle" required maxlength="160"></label>
+        <label for="aCompany">Company<input id="aCompany" required maxlength="120"></label>
+        <label for="aLoc">Location<input id="aLoc" placeholder="City, Country · remote/hybrid/on-site" maxlength="160"></label>
+      </div>
+      <div class="row">
+        <label for="aUrl">Posting link<input id="aUrl" type="url" placeholder="https://…"></label>
+        <label for="aSource" class="tight">Found on<select id="aSource"><option value="manual">A company site or job board</option><option value="linkedin-paste">LinkedIn</option></select></label>
+        <label for="aApply" class="tight">How to apply<select id="aApply"><option value="unknown">Not sure</option><option value="external">Apply on another site</option><option value="easy_apply">LinkedIn Easy Apply</option></select></label>
+      </div>
+      <label for="aText">Full posting text (responsibilities and requirements)<textarea id="aText" required></textarea></label>
+      <div class="row"><button class="btn primary" type="submit" id="aBtn">Add to inbox</button><span class="note" id="aNote"></span></div>
+    </form>
+  </section>
+
+  <section id="v-applied" hidden>
+    <div class="filters" id="appFilters" role="group" aria-label="Filter applications by status"></div>
+    <div id="appList"></div>
+    <details class="card" id="logCard">
+      <summary><h2 style="display:inline">Log an application you made yourself</h2></summary>
+      <form id="logForm" autocomplete="off" style="display:flex;flex-direction:column;gap:12px">
+        <div class="row">
+          <label for="lCompany">Company<input id="lCompany" required maxlength="120"></label>
+          <label for="lPos">Position<input id="lPos" required maxlength="160"></label>
+          <label for="lDate" class="tight">Applied on<input id="lDate" type="date" required></label>
+        </div>
+        <div class="row">
+          <label for="lHow">Where you applied<input id="lHow" placeholder="LinkedIn Easy Apply, company site, email…" maxlength="80"></label>
+          <label for="lUrl">Posting link<input id="lUrl" type="url" placeholder="https://…"></label>
+          <label for="lCv">CV you sent (PDF)<input id="lCv" type="file" accept="application/pdf,.pdf"></label>
+        </div>
+        <label for="lText">Posting text, kept for interviews after the ad closes<textarea id="lText"></textarea></label>
+        <div class="row"><button class="btn primary" type="submit" id="lBtn">Log application</button><span class="note" id="lNote"></span></div>
+      </form>
+    </details>
+  </section>
+
+  <section id="v-pool" hidden>
+    <p class="note">Every CV that passed the quality check is stored here once, with its fingerprint. Downloads are checked against it. A CV sent with an application is locked.</p>
+    <div class="filters" id="poolFilters" role="group" aria-label="Filter CVs by status"></div>
+    <div id="poolList"></div>
+  </section>
+
+  <section id="v-runs" hidden>
+    <p class="note">Each scheduled or manual run, with its process log: errors, deviations, unclear cases and the run's own review.</p>
+    <div id="runList"></div>
+  </section>
+
+  <section id="v-profile" hidden>
+    <div class="card">
+      <h2>Settings</h2>
+      <div class="row">
+        <label for="sThr" class="tight">Score threshold (0–100)<input id="sThr" type="number" min="0" max="100" step="1" style="width:9rem"></label>
+        <label for="sReloc" class="tight">Threshold for jobs that need relocation<input id="sReloc" type="number" min="0" max="100" step="1" placeholder="same" style="width:9rem"></label>
+        <label for="sSub">HQ subtitle<input id="sSub" maxlength="200"></label>
+        <button class="btn primary" type="button" id="sSave">Save settings</button>
+      </div>
+      <p class="note" id="sysNote"></p>
+      <p class="note" id="sNote">Search markets, roles, languages and CV rules live in config/settings and config/cv_rules; ask Claude to change them.</p>
+    </div>
+    <div class="card">
+      <h2>Master profile</h2>
+      <p class="note">Every CV and every form answer is built only from this text. Edit it when something changes; the next run uses it.</p>
+      <textarea id="pText" class="tall" aria-label="Master profile" spellcheck="false"></textarea>
+      <div class="row"><button class="btn primary" type="button" id="pSave">Save profile</button><span class="note" id="pNote"></span></div>
+    </div>
+  </section>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=String(x);return e};
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const day=s=>{if(!s)return"";const[y,m,d]=String(s).slice(0,10).split("-").map(Number);return y?new Date(y,m-1,d).toLocaleDateString(undefined,{day:"numeric",month:"short"}):""};
+const safeUrl=u=>typeof u==="string"&&/^https:\/\/\S+$/i.test(u)?u:null;
+const msg=t=>{$("msg").textContent=t||""};
+const METHOD={quick_form:["Quick form","/apply fills it end to end; you approve the submit"],check_at_apply:["Link checked at apply time","/apply follows the link to the employer's form"],account_portal:["Account portal","You sign in; /apply fills the form"],email:["Email","A draft with your CV; you send it"],other:["Apply yourself","For example LinkedIn Easy Apply; then log it"]};
+const JOB={ready:"Ready",cv_pending:"CV pending",below_threshold:"Below threshold",not_eligible:"Not eligible",needs_manual_check:"Needs manual check",duplicate:"Duplicate",applied:"Applied",skipped:"Skipped"};
+const APP={in_progress:"In progress",interview:"Interviewing",offer:"Offer",rejected:"Rejected",withdrawn:"Withdrawn"};
+const CV={ready:"Ready",used:"Sent",superseded:"Superseded",stale:"Stale",unused:"Unused"};
+const DEF={job_status:Object.keys(JOB),application_status:Object.keys(APP),cv_status:Object.keys(CV),method:Object.keys(METHOD)};
+let db=null,dl=null,assets=null,vocab=null,settings={},jobs=[],apps=[],pool=new Map(),runs=[],poolReady=false;
+let jobFilter="all",appFilter="all",poolFilter="all";
+const openApps=new Set(),openRuns=new Set(),postings=new Map(),logs=new Map(),confirmDel=new Set();
+const V=k=>vocab&&Array.isArray(vocab[k])?vocab[k]:DEF[k];
+const ok=(k,v)=>typeof v==="string"&&V(k).includes(v);
+const unknown=v=>"Unknown: "+(v==null||v===""?"(none)":String(v));
+
+function show(v){for(const b of document.querySelectorAll("nav button")){const on=b.dataset.v===v;b.setAttribute("aria-selected",on);$("v-"+b.dataset.v).hidden=!on}try{history.replaceState(null,"","#"+v)}catch(e){}}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.v));
+const h0=(location.hash||"").slice(1);if(["ready","jobs","add","applied","pool","runs","profile"].includes(h0))show(h0);
+$("lDate").value=today();
+
+function md(text){const box=el("div","posting");let ul=null;for(const raw of String(text||"").split(/\r?\n/)){const line=raw.trim();if(!line){ul=null;continue}let m;if((m=line.match(/^(#{1,4})\s+(.*)/))){ul=null;box.append(el(m[1].length<2?"h3":"h4",null,m[2]));continue}if((m=line.match(/^[-*•]\s+(.*)/))){if(!ul){ul=el("ul");box.append(ul)}ul.append(el("li",null,m[1]));continue}ul=null;box.append(el("p",null,line))}return box}
+function link(text,url,cls){const u=safeUrl(url);if(!u)return null;const a=el("a",cls||"btn",text);a.href=u;a.target="_blank";a.rel="noopener";return a}
+
+/* ---------- CV files: fetched, checked against the stored sha256, then saved ---------- */
+async function sha256(bytes){if(!(crypto&&crypto.subtle))throw{code:"nocrypto"};const d=await crypto.subtle.digest("SHA-256",bytes);return Array.from(new Uint8Array(d),x=>x.toString(16).padStart(2,"0")).join("")}
+async function downloadCv(id,b){const e=pool.get(id);if(!e){msg("That CV is missing from the CV pool.");return}b.disabled=true;
+  try{const u=e.asset_url||("/_blob/"+e.asset_id);if(!/^\/_blob\//.test(u)&&!safeUrl(u))throw{code:"fetch"};const r=await fetch(u);if(!r.ok)throw{code:"fetch"};const bytes=new Uint8Array(await r.arrayBuffer());
+    if((await sha256(bytes))!==String(e.sha256||"").toLowerCase())throw{code:"mismatch"};await dl.save({filename:e.filename||"CV.pdf",data:new Blob([bytes],{type:"application/pdf"})})}
+  catch(err){const c=err&&err.code;if(c!=="declined")msg(c==="mismatch"?"Download stopped: the file does not match the fingerprint of the CV that passed the check.":c==="nocrypto"?"This view can't check the file's fingerprint, so nothing was saved.":"Couldn't download that CV. Try again.")}
+  finally{b.disabled=false}}
+function cvButton(id,label){if(!poolReady)return el("span","chip","Loading CV…");if(!pool.has(id))return el("span","chip warn","CV missing");const b=el("button","btn",label);b.type="button";b.disabled=!dl;b.onclick=()=>downloadCv(id,b);return b}
+async function lockCv(id,appId,date){const ref=db.doc("cv_pool/"+id);const s=await ref.get();if(!s.exists)throw{code:"missing"};const d=s.data();const used=Array.isArray(d.used_by)?[...d.used_by]:[];if(!used.includes(appId))used.push(appId);const up={used_by:used,status:"used",updated:Date.now()};if(!d.used_on)up.used_on=date;await ref.update(up)}
+async function unlockCv(id,appId){const ref=db.doc("cv_pool/"+id);const s=await ref.get();if(!s.exists)return;const d=s.data();const used=(Array.isArray(d.used_by)?d.used_by:[]).filter(x=>x!==appId);const up={used_by:used,updated:Date.now()};if(!used.length){up.status="unused";up.used_on=null}await ref.update(up)}
+async function poolFromUpload(file,o){const bytes=new Uint8Array(await file.arrayBuffer());const sha=await sha256(bytes);let id="cv-"+o.app,n=1;while(pool.has(id)||(await db.doc("cv_pool/"+id).get()).exists){n++;id="cv-"+o.app+"-"+n}
+  const up=await assets.upload(file);const now=Date.now();
+  await db.doc("cv_pool/"+id).set({job_id:o.job||null,company:o.company,position:o.position,filename:file.name,storage:"asset",asset_id:up.id,asset_url:up.url||("/_blob/"+up.id),sha256:sha,bytes:bytes.length,pages:null,check:{result:"not checked (uploaded by hand)"},built_on:new Date(now).toISOString(),built_by:"hq_upload",status:"used",used_by:[o.app],used_on:o.date,created:now,updated:now});return id}
+
+/* ---------- Ready ---------- */
+function jobItem(j){const li=el("li","item");li.append(el("div","score"+((j.score||0)>=80?" hi":""),j.score??"–"));const t=el("div");
+  t.append(el("strong",null,j.title||"(untitled)"));t.append(el("div","meta",[j.company,j.location].filter(Boolean).join(" · ")));
+  const c=el("div","chips");for(const x of [j.ats,j.salary,j.sponsorship,j.shortlist&&j.shortlist.verdict?"HR review: "+j.shortlist.verdict:null])if(x)c.append(el("span","chip",x));if(j.notes)c.append(el("span","chip",String(j.notes).slice(0,90)));t.append(c);
+  const a=el("div","acts");const p=link("Open posting",j.url);if(p)a.append(p);
+  if(j.cv_pool_id)a.append(cvButton(j.cv_pool_id,"Download CV"));else a.append(el("span","chip","CV being prepared"));
+  const m=el("button","btn primary","Mark applied");m.type="button";m.onclick=()=>markApplied(j,m);a.append(m);
+  const s=el("button","btn ghost","Skip");s.type="button";s.onclick=()=>setJob(j,{status:"skipped"});a.append(s);t.append(a);li.append(t);return li}
+async function setJob(j,f){if(f.status&&!ok("job_status",f.status)){msg(unknown(f.status)+" is not a job status.");return}try{await db.collection("jobs").doc(j.id).update({...f,updated:Date.now()})}catch(e){msg("Couldn't update that job. Try again.")}}
+async function markApplied(j,b){if(!ok("method",j.method)){msg("This job's apply route is not on the allowed list; fix it before marking it applied.");return}b.disabled=true;const id="app-"+j.id,d=today();
+  const rec={company:j.company||"",position:j.title||"",date:d,created:Date.now(),job_id:j.id,method:j.method,method_note:j.ats||"",status:"in_progress",status_updated:d,posting_url:j.url||"",apply_url:j.apply_url||"",location:j.location||"",cv_pool_ids:j.cv_pool_id?[j.cv_pool_id]:[],logged_by:"hq"};
+  try{await db.collection("applications").doc(id).set(rec)}catch(e){msg("Couldn't save. Check your connection and try again.");b.disabled=false;return}
+  if(j.cv_pool_id){try{await lockCv(j.cv_pool_id,id,d)}catch(e){msg("Application saved, but its CV could not be locked. Use Lock CV in Applied.")}}
+  await setJob(j,{status:"applied",applied_on:d})}
+
+function renderReady(){const v=$("v-ready");v.textContent="";const ready=jobs.filter(j=>j.status==="ready");
+  if(!ready.length){v.append(el("div","empty","Nothing waiting. Jobs that pass your threshold and the CV check appear here after each run."));return}
+  for(const m of V("method")){const list=ready.filter(j=>j.method===m).sort((a,b)=>(b.score||0)-(a.score||0));if(!list.length)continue;const g=el("div","group");const hh=el("h2",null,(METHOD[m]||[m])[0]+" ("+list.length+")");hh.append(el("small",null,(METHOD[m]||["",""])[1]));g.append(hh);const ul=el("ul","list");list.forEach(j=>ul.append(jobItem(j)));g.append(ul);v.append(g)}
+  const odd=ready.filter(j=>!ok("method",j.method));if(odd.length){const g=el("div","group");g.append(el("h2","msg","Unknown apply route ("+odd.length+")"));const ul=el("ul","list");odd.forEach(j=>ul.append(jobItem(j)));g.append(ul);v.append(g)}}
+
+/* ---------- All jobs ---------- */
+function filterBar(box,items,cur,set,labels){box.textContent="";for(const[k,t]of [["all","All"],...items.map(x=>[x,labels[x]||x])]){const b=el("button",null,t);b.type="button";b.setAttribute("aria-pressed",cur===k);b.onclick=()=>set(k);box.append(b)}}
+function renderJobs(){const counts={};for(const j of jobs)counts[j.status]=(counts[j.status]||0)+1;
+  filterBar($("jobFilters"),V("job_status").filter(s=>counts[s]||s===jobFilter),jobFilter,k=>{jobFilter=k;renderJobs()},Object.fromEntries(V("job_status").map(s=>[s,(JOB[s]||s)+" "+(counts[s]||0)])));
+  const tb=$("jobRows");tb.textContent="";const rows=jobs.filter(j=>jobFilter==="all"||j.status===jobFilter).sort((a,b)=>String(b.found||"").localeCompare(String(a.found||""))||(b.score||0)-(a.score||0));
+  if(!rows.length){const tr=el("tr");const td=el("td","note","No jobs in this view.");td.colSpan=6;tr.append(td);tb.append(tr);return}
+  for(const j of rows.slice(0,300)){const tr=el("tr");tr.append(el("td","n",j.score??"–"));const r=el("td");const a=link(j.title||"(untitled)",j.url,"x");r.append(a||el("span",null,j.title||"(untitled)"));r.append(el("div","meta",j.company||""));if(j.status==="needs_manual_check")r.append(manualBox(j));tr.append(r);
+    tr.append(el("td",null,j.location||""));tr.append(ok("method",j.method)?el("td",null,(METHOD[j.method]||[j.method])[0]):el("td","msg",unknown(j.method)));
+    tr.append(ok("job_status",j.status)?el("td",null,JOB[j.status]||j.status):el("td","msg",unknown(j.status)));tr.append(el("td","n",day(j.found)));tb.append(tr)}}
+function manualBox(j){const w=el("div","row");const i=el("input");i.type="url";i.placeholder="Paste the posting's web link";i.value=j.manual_url||"";i.setAttribute("aria-label","Posting link for "+(j.title||"this job"));const b=el("button","btn","Save link");b.type="button";
+  b.onclick=async()=>{const u=i.value.trim();if(!safeUrl(u)){msg("Enter a link that starts with https://");return}b.disabled=true;await setJob(j,{manual_url:u,manual_url_added:today()});b.disabled=false};w.append(i,b);return w}
+
+/* ---------- Add a job ---------- */
+$("addForm").addEventListener("submit",async ev=>{ev.preventDefault();if(!db){msg("Saving isn't available in this view.");return}
+  const title=$("aTitle").value.trim(),company=$("aCompany").value.trim(),loc=$("aLoc").value.trim(),url=$("aUrl").value.trim(),text=$("aText").value.trim(),src=$("aSource").value,apply=$("aApply").value;
+  if(url&&!safeUrl(url)){$("aNote").textContent="The link should start with https://";return}if(text.length<200){$("aNote").textContent="Paste the full posting (responsibilities and requirements), not just the title.";return}
+  const slug=(company+"-"+title).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,48);const id=src+"-"+slug+"-"+Date.now().toString(36);
+  $("aBtn").disabled=true;try{await db.doc("postings/"+id).set({markdown:text,saved_on:today(),source:src,url,updated:Date.now()});
+    await db.doc("inbox/"+id).set({source:src,title,company,location:loc,url,apply_type:src==="linkedin-paste"?apply:(apply==="easy_apply"?"unknown":apply),posted:today(),found:today(),posting_doc:"postings/"+id,added_by:"hq",created:Date.now()});
+    $("addForm").reset();$("aNote").textContent="Added. The next scoring run picks it up."}catch(e){msg("Couldn't save. Try again.")}finally{$("aBtn").disabled=false}});
+
+/* ---------- Applied ---------- */
+function appItem(r){const li=el("li","item");li.style.gridTemplateColumns="minmax(0,1fr) auto";const t=el("div");t.append(el("strong",null,r.position||""));t.append(el("div","meta",[r.company,r.location,r.method_note].filter(Boolean).join(" · ")));t.append(el("div","meta","Applied "+day(r.date)+(r.status_updated&&r.status_updated!==r.date?" · updated "+day(r.status_updated):"")));
+  const s=el("select","st");s.setAttribute("aria-label","Status of "+(r.position||"application"));if(!ok("application_status",r.status)){const o=el("option",null,unknown(r.status));o.value="";s.append(o)}for(const k of V("application_status")){const o=el("option",null,APP[k]||k);o.value=k;s.append(o)}s.value=ok("application_status",r.status)?r.status:"";
+  s.onchange=async()=>{if(!ok("application_status",s.value))return;s.disabled=true;try{await db.collection("applications").doc(r.id).update({status:s.value,status_updated:today(),updated:Date.now()})}catch(e){msg("Couldn't update the status. Try again.")}finally{s.disabled=false}};
+  const a=el("div","acts");const ids=Array.isArray(r.cv_pool_ids)?r.cv_pool_ids:[];for(const id of ids){a.append(cvButton(id,"CV sent"));const e=pool.get(id);if(e&&!(e.used_by||[]).includes(r.id)){const lb=el("button","btn warn","Lock CV");lb.type="button";lb.onclick=async()=>{lb.disabled=true;try{await lockCv(id,r.id,r.date)}catch(err){msg("Couldn't lock that CV.");lb.disabled=false}};a.append(lb)}}
+  const pb=el("button","btn",openApps.has(r.id)?"Hide posting":"Job posting");pb.type="button";pb.onclick=()=>{openApps.has(r.id)?openApps.delete(r.id):openApps.add(r.id);renderApps()};a.append(pb);
+  const x=el("button","btn ghost",confirmDel.has(r.id)?"Confirm remove":"Remove");x.type="button";x.onclick=async()=>{if(!confirmDel.has(r.id)){confirmDel.add(r.id);setTimeout(()=>{confirmDel.delete(r.id);renderApps()},3000);renderApps();return}
+    try{await db.collection("applications").doc(r.id).delete();for(const id of ids)await unlockCv(id,r.id)}catch(e){msg("Couldn't remove that entry. Try again.")}};a.append(x);t.append(a);
+  if(openApps.has(r.id))t.append(postingPanel(r));li.append(t,s);return li}
+function postingPanel(r){const box=el("div","panel");const key=r.job_id?"postings/"+r.job_id:"postings/"+r.id;const links=el("div","acts");for(const[l,u]of [["Original ad",r.posting_url],["Application page",r.apply_url]]){const a=link(l,u);if(a)links.append(a)}box.append(links);
+  const body=el("div");box.append(body);const fill=p=>{body.textContent="";if(p&&p.markdown){body.append(md(p.markdown));body.append(el("p","note","Saved "+day(p.saved_on)))}else body.append(el("p","note","No copy of this posting is saved."))};
+  if(postings.has(key))fill(postings.get(key));else{body.append(el("p","note","Loading…"));db.doc(key).get().then(s=>{const p=s.exists?s.data():null;postings.set(key,p);fill(p)}).catch(()=>fill(null))}return box}
+function renderApps(){const box=$("appList");if(box.contains(document.activeElement)&&document.activeElement.tagName==="SELECT")return;const counts={};for(const r of apps)counts[r.status]=(counts[r.status]||0)+1;
+  filterBar($("appFilters"),V("application_status").filter(k=>counts[k]),appFilter,k=>{appFilter=k;renderApps()},Object.fromEntries(V("application_status").map(k=>[k,(APP[k]||k)+" "+(counts[k]||0)])));
+  box.textContent="";const list=apps.filter(r=>appFilter==="all"||r.status===appFilter).sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.created||0)-(a.created||0));
+  if(!list.length){box.append(el("div","empty",apps.length?"No applications with this status.":"No applications yet. Mark a ready job as applied, or log one below."));return}const ul=el("ul","list");list.forEach(r=>ul.append(appItem(r)));box.append(ul)}
+$("logForm").addEventListener("submit",async ev=>{ev.preventDefault();if(!db){msg("Saving isn't available in this view.");return}
+  const company=$("lCompany").value.trim(),position=$("lPos").value.trim(),date=$("lDate").value,how=$("lHow").value.trim(),url=$("lUrl").value.trim(),text=$("lText").value.trim(),file=$("lCv").files[0];
+  if(url&&!safeUrl(url)){$("lNote").textContent="The link should start with https://";return}if(file&&file.type&&file.type!=="application/pdf"){$("lNote").textContent="The CV has to be a PDF.";return}if(file&&!assets){$("lNote").textContent="CV upload isn't available in this view.";return}
+  $("lBtn").disabled=true;const id="app-manual-"+Date.now().toString(36);const rec={company,position,date,created:Date.now(),method:"other",method_note:how,status:"in_progress",status_updated:today(),posting_url:url,cv_pool_ids:[],logged_by:"hq"};
+  try{if(file){$("lNote").textContent="Uploading CV…";rec.cv_pool_ids=[await poolFromUpload(file,{app:id,company,position,date})]}if(text)await db.doc("postings/"+id).set({markdown:text,saved_on:today(),source:"pasted",url,updated:Date.now()});
+    await db.collection("applications").doc(id).set(rec);
+    /* remember it as a job too, so a later search that finds it again treats it as a duplicate */
+    await db.collection("jobs").doc("logged-"+id.slice(11)).set({title:position,company,location:"",url,status:"applied",applied_on:date,method:"other",method_note:how,source:"logged",found:date,notes:"Applied outside the pipeline; logged in HQ.",updated:Date.now()});
+    $("logForm").reset();$("lDate").value=today();$("lNote").textContent="Logged."}catch(e){$("lNote").textContent="";msg(e&&e.code==="nocrypto"?"This view can't fingerprint the CV, so nothing was saved.":"Couldn't save. Try again.")}finally{$("lBtn").disabled=false}});
+
+/* ---------- CV pool ---------- */
+function renderPool(){const box=$("poolList");box.textContent="";if(!poolReady){box.append(el("div","empty","Loading the CV pool…"));return}const all=[...pool].map(([id,e])=>({id,...e}));const counts={};for(const e of all)counts[e.status]=(counts[e.status]||0)+1;
+  filterBar($("poolFilters"),V("cv_status").filter(k=>counts[k]),poolFilter,k=>{poolFilter=k;renderPool()},Object.fromEntries(V("cv_status").map(k=>[k,(CV[k]||k)+" "+(counts[k]||0)])));
+  const list=all.filter(e=>poolFilter==="all"||e.status===poolFilter).sort((a,b)=>(b.created||0)-(a.created||0));if(!list.length){box.append(el("div","empty","No CVs here yet. Each CV that passes its check is stored here."));return}
+  const current=new Map(jobs.filter(j=>j.cv_pool_id).map(j=>[j.cv_pool_id,j]));const ul=el("ul","list");
+  for(const e of list){const li=el("li","item");li.style.gridTemplateColumns="minmax(0,1fr) auto";const t=el("div");t.append(el("strong",null,e.filename||e.id));t.append(el("div","meta",[e.company,e.position].filter(Boolean).join(" · ")));
+    t.append(el("div","meta",["Built "+day(e.built_on),e.built_by,e.check&&e.check.result?"check: "+e.check.result:null,e.pages?e.pages+" page"+(e.pages>1?"s":""):null].filter(Boolean).join(" · ")));
+    const used=Array.isArray(e.used_by)?e.used_by:[];const a=el("div","acts");a.append(cvButton(e.id,"Download"));
+    if(!used.length&&!current.has(e.id)){const d=el("button","btn ghost",confirmDel.has(e.id)?"Confirm delete":"Delete");d.type="button";d.onclick=async()=>{if(!confirmDel.has(e.id)){confirmDel.add(e.id);setTimeout(()=>{confirmDel.delete(e.id);renderPool()},3000);renderPool();return}try{await db.doc("cv_pool/"+e.id).delete()}catch(err){msg("Couldn't delete that CV.")}};a.append(d)}
+    t.append(a);li.append(t,el("span","chip"+(ok("cv_status",e.status)?"":" warn"),ok("cv_status",e.status)?CV[e.status]||e.status:unknown(e.status)));ul.append(li)}box.append(ul)}
+
+/* ---------- Runs ---------- */
+function renderRuns(){const box=$("runList");box.textContent="";if(!runs.length){box.append(el("div","empty","No runs yet. The first scheduled run will appear here."));return}const ul=el("ul","list");
+  for(const r of runs.slice(0,40)){const li=el("li","item");li.style.gridTemplateColumns="minmax(0,1fr)";const t=el("div");const st=r.status||"";
+    t.append(el("strong",null,(r.stage==="find"?"Find":r.stage==="score"?"Score & CVs":r.stage||"Run")+" · "+(r.started?new Date(r.started).toLocaleString(undefined,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):r.id)));
+    t.append(el("div","meta",[st,r.minutes?r.minutes+" min":null,r.summary].filter(Boolean).join(" · ")));
+    const b=el("button","btn",openRuns.has(r.id)?"Hide log":"Process log");b.type="button";b.onclick=()=>{openRuns.has(r.id)?openRuns.delete(r.id):openRuns.add(r.id);renderRuns()};const a=el("div","acts");a.append(b);t.append(a);
+    if(openRuns.has(r.id)){const lb=el("ul","list log");t.append(lb);const fill=L=>{lb.textContent="";if(!L.length){lb.append(el("li",null,"No log entries."));return}for(const e of L){const x=el("li");x.append(el("span","note",e.t?new Date(e.t).toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"}):""),el("span","k-"+e.kind,e.kind||""),el("span",null,e.text||""));lb.append(x)}};
+      if(logs.has(r.id))fill(logs.get(r.id));else db.collection("runs/"+r.id+"/log").get().then(s=>{const L=s.docs.map(d=>d.data()).sort((a,b)=>(a.seq||0)-(b.seq||0));logs.set(r.id,L);fill(L)}).catch(()=>fill([]))}
+    li.append(t);ul.append(li)}box.append(ul)}
+
+/* ---------- Pipeline files: this page carries the stage instructions and scripts; the button copies them
+   into the database (fingerprint-checked) so scheduled runs load exactly these files. ---------- */
+let bundled=null,installed=null;
+async function loadBundle(){try{const r=await fetch("system/meta.json",{cache:"no-store"});if(r.ok)bundled=await r.json()}catch(e){}renderInstall()}
+const sameFiles=(a,b)=>{a=a||{};b=b||{};const ka=Object.keys(a),kb=Object.keys(b);return ka.length===kb.length&&ka.every(k=>a[k]===b[k])};
+function renderInstall(){const need=!!(bundled&&db&&(!installed||installed.plugin_version!==bundled.plugin_version||!sameFiles(installed.sha256,bundled.sha256)));$("installCard").hidden=!need;
+  if(need){$("installText").textContent=installed?"The database holds pipeline files v"+installed.plugin_version+"; this page carries v"+bundled.plugin_version+". Update them so the next runs use the new instructions and scripts. Your jobs, CVs and settings are not touched.":"This HQ has no pipeline files yet. Install them so the scheduled runs can load their instructions and scripts.";$("installBtn").textContent=installed?"Update pipeline files":"Install pipeline files"}
+  $("sysNote").textContent=installed?"Pipeline files v"+installed.plugin_version+(installed.installed_at?", installed "+day(installed.installed_at):"")+".":"Pipeline files not installed yet."}
+$("installBtn").onclick=async()=>{if(!db||!bundled){msg("This view can't install the pipeline files. Open HQ from your Claude artifacts while signed in.");return}const b=$("installBtn");b.disabled=true;msg("");
+  try{for(const f of bundled.files){const r=await fetch("system/"+((bundled.served&&bundled.served[f])||f),{cache:"no-store"});if(!r.ok)throw new Error("could not read "+f);const text=await r.text();const sha=await sha256(new TextEncoder().encode(text));
+      if(bundled.sha256&&bundled.sha256[f]&&bundled.sha256[f]!==sha)throw new Error(f+" does not match its fingerprint");const md=f.endsWith(".md");
+      await db.doc("system/"+(md?f.slice(0,-3):"code_"+f.slice(0,-3))).set(md?{markdown:text,sha256:sha,plugin_version:bundled.plugin_version}:{file:f,code:text,sha256:sha,plugin_version:bundled.plugin_version})}
+    for(const[path,file,kind]of [["config/vocab","seed/vocab.json","json"],["config/cv_playbook","seed/cv_playbook.md","md"]]){const s=await db.doc(path).get();if(s.exists)continue;const r=await fetch(file,{cache:"no-store"});if(!r.ok)continue;const t=await r.text();await db.doc(path).set(kind==="json"?JSON.parse(t):{markdown:t,version:1})}
+    await db.doc("system/meta").set({plugin_version:bundled.plugin_version,files:bundled.files,sha256:bundled.sha256,installed_at:new Date().toISOString()})}
+  catch(e){msg("Couldn't install the pipeline files: "+String(e&&e.message||e)+". Try again.")}finally{b.disabled=false}};
+
+/* ---------- Header and settings ---------- */
+function render(){const thr=settings.scoring&&settings.scoring.threshold!=null?settings.scoring.threshold:70;
+  $("fReady").textContent=jobs.filter(j=>j.status==="ready").length;$("fPending").textContent=jobs.filter(j=>j.status==="cv_pending").length;
+  $("fOpen").textContent=apps.filter(r=>r.status==="in_progress"||r.status==="interview").length;const c=new Date();c.setDate(c.getDate()-7);const cs=c.getFullYear()+"-"+String(c.getMonth()+1).padStart(2,"0")+"-"+String(c.getDate()).padStart(2,"0");$("fWeek").textContent=apps.filter(r=>String(r.date)>=cs).length;
+  if(settings.hq_subtitle)$("subtitle").textContent=settings.hq_subtitle;
+  const last=runs[0];$("lastRun").textContent=last?"Last run: "+(last.stage||"")+", "+(last.started?new Date(last.started).toLocaleString(undefined,{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"")+(last.status?" · "+last.status:"")+(last.summary?" · "+last.summary:"")+" · threshold "+thr:"No run recorded yet · threshold "+thr;
+  if(document.activeElement!==$("sThr"))$("sThr").value=thr;const rl=settings.scoring?settings.scoring.relocation_threshold:null;if(document.activeElement!==$("sReloc"))$("sReloc").value=rl==null?"":rl;if(document.activeElement!==$("sSub"))$("sSub").value=settings.hq_subtitle||"";
+  renderReady();renderJobs();renderApps();renderPool();renderRuns()}
+$("sSave").onclick=async()=>{const v=Number($("sThr").value),rs=$("sReloc").value.trim(),r=rs===""?null:Number(rs);
+  if(!Number.isFinite(v)||v<0||v>100||(r!==null&&(!Number.isFinite(r)||r<0||r>100))){$("sNote").textContent="Enter thresholds from 0 to 100 (leave the relocation one empty to use the same).";return}
+  try{await db.doc("config/settings").update({"scoring":{...(settings.scoring||{}),threshold:Math.round(v),relocation_threshold:r===null?null:Math.round(r)},hq_subtitle:$("sSub").value.trim()});$("sNote").textContent="Saved. The next run uses threshold "+Math.round(v)+(r===null?"":" ("+Math.round(r)+" for jobs that need relocation)")+"."}catch(e){$("sNote").textContent="Couldn't save. Try again."}};
+$("pSave").onclick=async()=>{try{await db.doc("config/profile").update({markdown:$("pText").value,updated:Date.now()});$("pNote").textContent="Saved."}catch(e){$("pNote").textContent="Couldn't save. Try again."}};
+
+(async()=>{const timer=setTimeout(()=>{if(!db)$("v-ready").replaceChildren(el("div","empty","HQ could not connect to its database. Open it from your Claude artifacts while signed in."))},10000);
+  db=window.claude?await window.claude.use("db"):null;clearTimeout(timer);
+  if(!db){$("v-ready").replaceChildren(el("div","empty","HQ can't load in this view. Open it from your Claude artifacts while signed in."));return}
+  window.claude.use("downloads").then(x=>{dl=x;render()}).catch(()=>{});window.claude.use("assets").then(x=>{assets=x}).catch(()=>{});
+  const err=w=>()=>msg("Couldn't load "+w+". Reload to try again.");
+  db.collection("jobs").onSnapshot(s=>{jobs=s.docs.map(d=>({id:d.id,...d.data()}));render()},err("jobs"));
+  db.collection("applications").onSnapshot(s=>{apps=s.docs.map(d=>({id:d.id,...d.data()}));render()},err("applications"));
+  db.collection("cv_pool").onSnapshot(s=>{pool=new Map(s.docs.map(d=>[d.id,d.data()]));poolReady=true;render()},err("the CV pool"));
+  db.collection("runs").onSnapshot(s=>{runs=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.started||"").localeCompare(String(a.started||"")));render()},err("runs"));
+  db.doc("config/vocab").onSnapshot(s=>{vocab=s.exists?s.data():null;render()},()=>{});
+  db.doc("config/settings").onSnapshot(s=>{settings=s.exists?s.data():{};render()},()=>{});
+  db.doc("system/meta").onSnapshot(s=>{installed=s.exists?s.data():null;renderInstall()},()=>{});loadBundle();
+  db.doc("config/profile").onSnapshot(s=>{if(s.exists&&document.activeElement!==$("pText"))$("pText").value=s.data().markdown||""},()=>{});
+})();
+}
+</script>
+</body></html>

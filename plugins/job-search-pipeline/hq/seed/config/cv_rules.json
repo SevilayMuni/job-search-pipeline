@@ -1,0 +1,37 @@
+{
+  "_comment": "Rules check_cv.py enforces on every CV. All of them are deterministic: a CV that breaks one is not saved. See docs/CUSTOMIZING.md for every key.",
+  "candidate_name": "",
+  "max_pages": 2,
+  "summary_max_words": 75,
+  "bullet_warn_words": 34,
+  "headline_one_line": true,
+  "headline_seniority_words": ["Senior", "Sr", "Lead", "Principal", "Staff", "Head"],
+  "headline_title_terms_from_profile": true,
+  "generic_title_terms": ["IT", "HR", "CX", "UX", "UI", "QA", "AI", "ML", "BI", "ESG", "KPI", "CRM", "ERP", "NLP", "LLM", "GTM", "PM", "EU", "EMEA", "APAC", "US", "UK"],
+
+  "banned_phrases": ["passionate", "thrilled", "leverage my", "dynamic environment", "results-driven", "team player", "go-getter", "synergy", "cutting-edge", "hardworking", "proven track record"],
+
+  "tools_not_held": ["Power BI", "Tableau", "Looker", "Snowflake", "dbt", "Databricks", "SAS", "SPSS", "Stata", "MATLAB", "Airflow", "AWS", "Azure", "GCP", "Kubernetes", "Docker", "Salesforce", "SAP"],
+  "_tools_not_held_help": "Tools that postings often ask for. A tool on this list may appear on a CV only if your profile contains it, so keep tools you DO have in the profile and leave the list as a trap for the rest.",
+
+  "level_words": ["advanced", "expert", "expertise in", "proficient", "proficiency", "fluent", "fluency", "intermediate", "beginner", "basic knowledge", "strong command", "mastery"],
+  "level_words_allowed_in": [],
+
+  "fixed_titles": [],
+  "_fixed_titles_help": "Job titles that must never be reworded: [{\"org_contains\": \"Acme\", \"title\": \"Data Analyst\"}].",
+  "required_entries": [],
+  "_required_entries_help": "Entries on every CV, e.g. a study period that closes a timeline gap: [{\"title\": \"...\", \"org\": \"...\", \"dates\": \"...\", \"min_bullets\": 2, \"max_bullets\": 3, \"after_org_contains\": \"...\", \"before_org_contains\": \"...\"}].",
+  "pinned_last_bullet": [],
+  "_pinned_last_bullet_help": "e.g. a publication link that is always the last bullet of a research role: [{\"org_contains\": \"University\", \"must_contain\": \"doi.org/...\"}].",
+
+  "projects": {"min": 2, "max": 3, "extra_needs_reason": true, "min_bullets": 2, "require_number": true},
+
+  "conditional_terms": [],
+  "_conditional_terms_help": "Terms allowed only for some postings or roles: [{\"label\": \"Client names\", \"pattern\": \"Contoso|Fabrikam\", \"allowed_when_posting_matches\": \"consult\", \"scope\": \"all\"}]. scope: all | body | certifications. Optional allowed_when_role_matches and override_field.",
+  "must_accompany": [],
+  "_must_accompany_help": "When one term appears another must too: [{\"when\": \"\\\\bmedals?\\\\b\", \"require\": \"<rating body>\", \"message\": \"Name the rating body wherever medals appear\"}].",
+
+  "keywords_backed_by_text": true,
+  "numbers_from_profile": true,
+  "skills_inventory_heading": "Skills Inventory"
+}

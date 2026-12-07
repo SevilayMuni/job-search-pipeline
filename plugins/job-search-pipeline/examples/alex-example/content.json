@@ -1,0 +1,71 @@
+{
+  "target": "Data Analyst at Contoso Retail (retail analytics)",
+  "company": "Contoso Retail",
+  "position": "Data Analyst",
+  "file_position": "Data Analyst",
+  "file_prefix": "AExample",
+  "keywords": ["SQL", "Python", "Tableau", "KPI reporting", "data validation", "data quality", "hypothesis testing"],
+  "name": "Alex Example",
+  "headline": "Data Analyst | SQL · Python · Tableau Dashboards · KPI Reporting",
+  "contact": ["Exampleton (open to relocating to Dublin)", "alex@example.com", "+00 000 000 0000"],
+  "links": ["[linkedin.com/in/alex-example](https://www.linkedin.com/in/alex-example)", "[github.com/alex-example](https://github.com/alex-example)"],
+  "summary": "Data analyst with about four years of quantitative work across retail analytics and university research. Built weekly KPI reporting in Tableau for 14 stores and a SQL sales data model over 1.2 million orders. Recent project: a churn classifier with F1 0.88. M.Sc. Applied Statistics.",
+  "skills": [
+    ["SQL & Data Modelling", "SQL, PostgreSQL, sales data models, data validation, data quality"],
+    ["Python & Analysis", "Python, pandas, regression analysis, hypothesis testing, automation"],
+    ["Dashboards & Reporting", "Tableau, dashboards, KPI reporting, data visualization"],
+    ["Machine Learning", "scikit-learn, XGBoost, classification, feature engineering"],
+    ["Stakeholder Communication", "stakeholder communication, documentation, R"]
+  ],
+  "experience": [
+    {
+      "title": "Data Analyst",
+      "org": "Northwind Traders",
+      "dates": "Jan 2022 – Dec 2024",
+      "sub": "Retailer with 14 stores and an online shop",
+      "bullets": [
+        "Built and maintained weekly KPI dashboards in Tableau for 14 store managers and the operations director.",
+        "Wrote SQL (PostgreSQL) transformations over 1.2 million orders into a clean sales data model used by 3 teams.",
+        "Ran data validation checks on supplier feeds and documented 9 recurring data quality issues with owners and fixes.",
+        "Automated a monthly stock report with Python (pandas), cutting preparation from 2 days to 3 hours.",
+        "Presented monthly findings to non-technical stakeholders and turned their questions into analysis requests."
+      ]
+    },
+    {
+      "title": "Research Assistant",
+      "org": "Example University",
+      "dates": "Sep 2020 – Dec 2021",
+      "bullets": [
+        "Cleaned and analysed survey data from 2,400 respondents in Python.",
+        "Ran regression analysis and hypothesis testing (t-tests, chi-squared) for 2 published reports.",
+        "[Example report on regional shopping habits](https://doi.org/10.0000/example.2021)"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Online Sales SQL Dashboard",
+      "link": "[github.com/alex-example/sales-sql](https://github.com/alex-example/sales-sql)",
+      "tools": "PostgreSQL, SQL, Tableau",
+      "bullets": [
+        "Modelled 1.2 million public e-commerce orders into fact and dimension tables.",
+        "Built 4 Tableau views for revenue, basket size and repeat-purchase rate."
+      ]
+    },
+    {
+      "name": "Customer Churn Prediction",
+      "link": "[github.com/alex-example/churn](https://github.com/alex-example/churn)",
+      "tools": "Python, pandas, scikit-learn, XGBoost",
+      "bullets": [
+        "Built a churn classifier on 50,000 subscription records with feature engineering on tenure and usage.",
+        "Tuned XGBoost with cross-validation: F1 0.88 on the test set."
+      ]
+    }
+  ],
+  "education": [
+    {"degree": "M.Sc. Applied Statistics", "school": "Example University", "dates": "2019 – 2021", "sub": "Distinction"},
+    {"degree": "B.Sc. Economics", "school": "Example College", "dates": "2016 – 2019"}
+  ],
+  "certifications": ["Example Analytics Certificate (2023)"],
+  "languages": "English: native"
+}

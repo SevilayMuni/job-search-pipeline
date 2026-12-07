@@ -1,0 +1,6 @@
+# Never commit a real workspace: it holds personal data
+job-search/
+__pycache__/
+*.pyc
+.DS_Store
+/tmp/
